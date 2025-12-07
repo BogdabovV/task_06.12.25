@@ -1,0 +1,44 @@
+import sys
+import time
+_list = []
+while True:
+    _list = list(map(int, input("Введите массив из 6 пар через пробел: ").split()))
+    if len(_list) == 12:
+        break
+
+_list = [[_list[i], _list[i + 1]] for i in range(0, len(_list) - 1, 2)]
+
+timer1 = time.time()
+max_sum_bad = 0
+for a in range(len(_list)):
+    max_sum_bad += max(_list[a])
+
+print("Неэффективная сумма (без учёта делимости на 5):", max_sum_bad)
+print(f"Время неэффективного решения: {time.time() - timer1}")
+
+
+
+timer2 = time.time()
+
+total_max = 0
+diffs = []
+
+for pair in _list:
+    mx = max(pair)
+    mn = min(pair)
+    total_max += mx
+
+    if mx % 5 != mn % 5:
+        diffs.append(mx - mn)
+
+if total_max % 5 != 0:
+    answer = total_max
+else:
+    if diffs:
+        answer = total_max - min(diffs)
+    else:
+        answer = 0
+
+print("Максимальная сумма, не кратная 5:", answer)
+print(f"Время эффективного решения: {time.time() - timer2}")
+a
